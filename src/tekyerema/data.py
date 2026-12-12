@@ -1,5 +1,6 @@
 """Dataset handling and preprocessing for Tekyerema."""
 
+import random
 import re
 import tarfile
 import urllib.request
@@ -27,7 +28,8 @@ def download_dataset() -> Path:
 
 
 def clean_text(text: str) -> str:
-    """Clean text, normalize open vowels, and lowercase."""
+    """Clean text, strip inline crowdsource notes, normalize open vowels, and lowercase."""
+    text = re.sub(r"#.*$", "", text)
     text = re.sub(r"http\S+|www\.\S+", "", text)
     text = text.lower()
     # Normalize open vowels so ASCII-typed text matches formal orthography
@@ -48,21 +50,26 @@ def augment_chunks(texts: list[str]) -> list[str]:
     return chunks
 
 
-def load_pidgin_data(target_chunks: int | None = None) -> list[str]:
-    """Load local cleaned Pidgin corpus and balance to target chunk count."""
-    if target_chunks is None:
-        target_chunks = config.pidgin.target_chunks
-
-    pidgin_file = Path(config.pidgin.data_file)
-    if not pidgin_file.exists():
+def load_local_corpus(filepath: str | Path, target_chunks: int) -> list[str]:
+    """Load, deduplicate, augment, and balance a local language text file."""
+    path = Path(filepath)
+    if not path.exists():
         return []
 
-    raw = [
-        clean_text(line)
-        for line in pidgin_file.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-    chunks = augment_chunks(raw)
+    seen = set()
+    unique_lines = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cleaned = clean_text(line)
+        if len(cleaned.split()) >= 3 and cleaned not in seen:
+            seen.add(cleaned)
+            unique_lines.append(cleaned)
+
+    rng = random.Random(42)
+    rng.shuffle(unique_lines)
+    chunks = augment_chunks(unique_lines)
+
+    if len(chunks) > target_chunks:
+        return chunks[:target_chunks]
     repeats = max(1, target_chunks // max(1, len(chunks)))
     return chunks * repeats
 
@@ -70,14 +77,13 @@ def load_pidgin_data(target_chunks: int | None = None) -> list[str]:
 def load_language_data(
     lang_code: str, splits: tuple[str, ...] | None = None
 ) -> list[str]:
-    """Load and clean texts for a specific language."""
+    """Load and clean texts for a FLORES-200 language."""
     if splits is None:
         splits = config.data.splits
 
     texts = []
     for split in splits:
-        filepath = Path(config.data.dataset_dir) / \
-            split / f"{lang_code}.{split}"
+        filepath = Path(config.data.dataset_dir) / split / f"{lang_code}.{split}"
         with open(filepath, "r", encoding="utf-8") as f:
             for line in f:
                 cleaned = clean_text(line)
@@ -87,19 +93,17 @@ def load_language_data(
 
 
 def prepare_training_data(
-    lang_config=None, data_config=None, pidgin_config=None
+    lang_config=None, data_config=None, local_cfg=None
 ) -> tuple[list[str], list[str], list[str], list[str]]:
-    """Prepare balanced training and test data across all 5 FLORES languages + Pidgin."""
+    """Prepare balanced training and test data across all 7 languages."""
     if lang_config is None:
         lang_config = config.langs
     if data_config is None:
         data_config = config.data
-    if pidgin_config is None:
-        pidgin_config = config.pidgin
+    if local_cfg is None:
+        local_cfg = config.local_corpora
 
     X_train, y_train, X_test, y_test = [], [], [], []
-
-    # FLORES-200 available languages (Twi, Ewe, Hausa, English)
     flores_langs = {"twi_Latn", "ewe_Latn", "hau_Latn", "eng_Latn"}
 
     print("Loading & cleaning FLORES-200 languages (Twi, Ewe, Hausa, English)...")
@@ -116,14 +120,15 @@ def prepare_training_data(
         X_test.extend(chunks[split_idx:])
         y_test.extend([name] * (len(chunks) - split_idx))
 
-    print("Adding Pidgin class...")
-    pidgin_chunks = load_pidgin_data(target_chunks=pidgin_config.target_chunks)
-    if pidgin_chunks:
-        p_split = int(len(pidgin_chunks) * data_config.train_split_ratio)
-        X_train.extend(pidgin_chunks[:p_split])
-        y_train.extend(["Pidgin"] * p_split)
-        X_test.extend(pidgin_chunks[p_split:])
-        y_test.extend(["Pidgin"] * (len(pidgin_chunks) - p_split))
+    print("Loading & balancing local corpora (Ga, Dagbani, Pidgin)...")
+    for name, (filepath, target) in local_cfg.files.items():
+        chunks = load_local_corpus(filepath, target_chunks=target)
+        if chunks:
+            split_idx = int(len(chunks) * data_config.train_split_ratio)
+            X_train.extend(chunks[:split_idx])
+            y_train.extend([name] * split_idx)
+            X_test.extend(chunks[split_idx:])
+            y_test.extend([name] * (len(chunks) - split_idx))
 
     return X_train, y_train, X_test, y_test
 
@@ -134,11 +139,11 @@ def ensure_dataset() -> Path:
 
 
 __all__ = [
-    "download_dataset",
-    "clean_text",
     "augment_chunks",
-    "load_pidgin_data",
-    "load_language_data",
-    "prepare_training_data",
+    "clean_text",
+    "download_dataset",
     "ensure_dataset",
+    "load_language_data",
+    "load_local_corpus",
+    "prepare_training_data",
 ]

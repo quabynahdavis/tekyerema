@@ -12,10 +12,6 @@ class DataConfig:
     dataset_dir: str = "flores200_dataset"
     splits: tuple[str, ...] = ("dev", "devtest")
     train_split_ratio: float = 0.85
-    # NLLB-Seed dataset for Ga & Dagbani
-    nllb_seed_url: str = "https://dl.fbaipublicfiles.com/nllb/NLLB-Seed.zip"
-    nllb_seed_archive: str = "NLLB-Seed.zip"
-    nllb_seed_dir: str = "nllb_seed"
 
 
 @dataclass(frozen=True)
@@ -48,6 +44,20 @@ class PidginConfig:
     """Pidgin language configuration."""
     data_file: str = "data/pidgin.txt"
     target_chunks: int = 1200
+
+
+@dataclass(frozen=True)
+class LocalCorporaConfig:
+    """Configuration for local supplementary language corpora (Ga, Dagbani, Pidgin)."""
+    files: dict[str, tuple[str, int]] = None  # type: ignore[assignment]
+
+    def __post_init__(self):
+        if self.files is None:
+            object.__setattr__(self, "files", {
+                "Ga": ("data/ga.txt", 3200),
+                "Dagbani": ("data/dagbani.txt", 3200),
+                "Pidgin": ("data/pidgin.txt", 1400),
+            })
 
 
 @dataclass(frozen=True)
@@ -103,7 +113,7 @@ class Config:
     """Main configuration aggregating all sub-configs."""
     data: DataConfig = DataConfig()
     langs: LangConfig = LangConfig()
-    pidgin: PidginConfig = PidginConfig()
+    local_corpora: LocalCorporaConfig = LocalCorporaConfig()
     vectorizer: VectorizerConfig = VectorizerConfig()
     classifier: ClassifierConfig = ClassifierConfig()
     onnx: ONNXConfig = ONNXConfig()
