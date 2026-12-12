@@ -121,7 +121,7 @@ def load_pidgin_data() -> list[str]:
     raw = [clean_text(line) for line in pidgin_file.read_text(encoding="utf-8").splitlines() if line.strip()]
     chunks = augment_chunks(raw)
     # Repeat chunks to roughly match FLORES-200 per-language sample count (~3,000)
-    repeats = max(1, 3000 // max(1, len(chunks)))
+    repeats = max(1, 1200 // max(1, len(chunks)))
     return chunks * repeats
 
 
