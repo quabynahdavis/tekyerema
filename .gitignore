@@ -8,8 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
-__pycache__/
+activate/
+
+# Data & artifacts
 flores200_dataset/
 flores200_dataset.tar.gz
 models/*_fp32.onnx
+
+# Editor/IDE
 .directory
