@@ -2,31 +2,14 @@
 
 ## Overview
 
-Documentation for the Tekyerema project - a Ghanaian language identification model using scikit-learn, ONNX, and quantization.
+Technical documentation for **Tɛkyerɛma** — an offline, sub-millisecond language identification system for 7 Ghanaian and West African languages (`Twi`, `Ewe`, `Ga`, `Dagbani`, `Hausa`, `English`, and `Ghanaian Pidgin`).
 
 ## Domain Index
 
 | Domain | Directory | Description |
-|--------|-----------|-------------|
-| Architecture | [`architecture/`](architecture/) | System design, component relationships, data flow |
-| Configuration | [`config/`](config/) | Configuration module documentation |
-| Training | [`training/`](training/) | Training pipeline, dataset, model export |
-| Environment | [`env/`](env/) | Setup, dependencies, uv, virtual environments |
-
-## Project Structure
-
-```
-tekyerema/
-├── docs/
-│   ├── architecture/
-│   ├── config/
-│   ├── training/
-│   └── env/
-├── src/tekyerema/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── train.py
-│   └── benchmark.py
-├── pyproject.toml
-├── uv.lock
-└── README.md
+| --- | --- | --- |
+| Architecture | [`architecture/`](https://www.google.com/search?q=architecture/) | System design, inference flow, module dependencies |
+| Configuration | [`config/`](https://www.google.com/search?q=config/) | Typed dataclass configuration reference |
+| Training | [`training/`](https://www.google.com/search?q=training/) | Hybrid dataset pipeline, ONNX export, benchmark CLI |
+| Environment | [`env/`](https://www.google.com/search?q=env/) | Setup, dependencies, `uv` workflow |
+|
