@@ -1,0 +1,23 @@
+[project]
+name = "lang-router"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Davisville", email = "117215314+quabynahdavis@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "scikit-learn>=1.10.0",
+    "skl2onnx>=1.21.0",
+]
+
+[project.scripts]
+lang-router = "lang_router:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"

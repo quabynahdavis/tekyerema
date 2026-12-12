@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+__pycache__/
+flores200_dataset/
+flores200_dataset.tar.gz
+models/*_fp32.onnx
+.directory
