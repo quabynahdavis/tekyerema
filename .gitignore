@@ -19,3 +19,4 @@ models/*_fp32.onnx
 .directory
 /.vscode
 /models
+/models

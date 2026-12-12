@@ -40,8 +40,9 @@ class CharWbVectorizer:
         self.num_features = len(self.idf)
 
     def transform(self, text: str) -> np.ndarray:
-        text = re.sub(r"http\S+|www\.\S+", "", text)
-        text = re.sub(r"\s+", " ", text).strip().lower()
+        text = re.sub(r"http\S+|www\.\S+", "", text).lower()
+        text = text.replace("ɛ", "e").replace("ɔ", "o")
+        text = re.sub(r"\s+", " ", text).strip()
 
         counts: Counter[int] = Counter()
         for word in text.split():
