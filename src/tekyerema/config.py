@@ -24,8 +24,8 @@ class LangConfig:
             object.__setattr__(self, "langs", {
                 "twi_Latn": "Twi",
                 "ewe_Latn": "Ewe",
-                "gaa_Latn": "Ga",
-                "dag_Latn": "Dagbani",
+                #"gaa_Latn": "Ga",
+                #"dag_Latn": "Dagbani",
                 "hau_Latn": "Hausa",
                 "eng_Latn": "English",
             })
