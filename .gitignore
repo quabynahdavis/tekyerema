@@ -22,3 +22,5 @@ models/*_fp32.onnx
 /models
 /nllb_seed/NLLB-Seed
 NLLB-Seed.zip
+m.py
+test.docs.md
