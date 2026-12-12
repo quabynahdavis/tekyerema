@@ -17,12 +17,13 @@ from .config import config
 
 
 DEFAULT_SAMPLES = [
-    "Me ma wo akye, wo ho te sen?",           # Twi
+    "Me ma wo akye, wo ho te sen?",           # Twi (ASCII spelling)
+    "Mema wo akye, wo ho te sɛn?",            # Twi (Formal orthography)
     "Ŋdi, aleke nèle?",                        # Ewe
-    # "Dasuba, wula ka a be?",                   # Dagbani
     "Ina kwana, yaya aiki?",                   # Hausa
     "Good morning, how is work going today?",  # English
-    "Abeg send me the momo number now",        # Code-switched / Pidgin test
+    "Abeg send me the momo number now",        # Pidgin
+    "Chale please send the file before 5pm",   # Code-switched Pidgin/English
 ]
 
 
