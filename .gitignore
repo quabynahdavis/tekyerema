@@ -17,3 +17,4 @@ models/*_fp32.onnx
 
 # Editor/IDE
 .directory
+/.vscode
