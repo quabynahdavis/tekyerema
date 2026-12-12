@@ -20,6 +20,11 @@ benchmark = "tekyerema.benchmark:main"
 tekyerema = "tekyerema:main"
 train = "tekyerema.train:main"
 
+[tool.run-script]
+benchmark = "python -m tekyerema.benchmark:main"
+tekyerema = "python -m tekyerema:main"
+train = "python -m tekyerema.train:main"
+
 [build-system]
 build-backend = "uv_build"
 requires = ["uv_build>=0.13.14,<0.14.0"]
