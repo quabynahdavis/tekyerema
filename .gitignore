@@ -20,3 +20,5 @@ models/*_fp32.onnx
 /.vscode
 /models
 /models
+/nllb_seed/NLLB-Seed
+NLLB-Seed.zip
