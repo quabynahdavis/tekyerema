@@ -55,7 +55,7 @@ class LocalCorporaConfig:
         if self.files is None:
             object.__setattr__(self, "files", {
                 "Ga": ("data/ga.txt", 3200),
-                "Dagbani": ("data/dagbani.txt", 3200),
+                "Dagbani": ("data/dagbani.txt", 4500),
                 "Pidgin": ("data/pidgin.txt", 1400),
             })
 
