@@ -32,8 +32,11 @@ Tekyerema is a low-latency, compact language identification engine tailored for 
 ## Key Modules
 
 1. **[`config.py`](src/tekyerema/config.py)**: Strongly-typed, immutable dataclasses structuring dataset sources, n-gram bounds, hyper-parameters, opset targets, and model artifact locations.
-2. **[`train.py`](src/tekyerema/train.py)**: Training harness downloading Flores-200 segments, extracting sub-sequences, fitting a TF-IDF + SGD pipeline, and generating converted ONNX bundles.
-3. **[`benchmark.py`](src/tekyerema/benchmark.py)**: Benchmarking and latency profiling utility evaluating ONNX execution speed and correctness against known inputs.
+2. **[`data.py`](src/tekyerema/data.py)**: Dataset download, extraction, text cleaning, augmentation, and train/test splitting utilities.
+3. **[`model.py`](src/tekyerema/model.py)**: Pipeline construction (TF-IDF + SGD) and training orchestration.
+4. **[`export.py`](src/tekyerema/export.py)**: ONNX conversion via `skl2onnx` and dynamic INT8 quantization via `onnxruntime`.
+5. **[`train.py`](src/tekyerema/train.py)**: High-level training entrypoint orchestrating data, model, and export.
+6. **[`benchmark.py`](src/tekyerema/benchmark.py)**: Benchmarking and latency profiling utility evaluating ONNX execution speed and correctness against known inputs.
 
 ## Design Decisions
 

@@ -1,6 +1,7 @@
 # Training Documentation Changelog
 
 ## [2026-12-12]
+- Updated 01-training-pipeline.md to detail modular breakdown across data, model, and export modules.
 - Created training documentation structure
 - Added [`OVERVIEW.md`](docs/training/OVERVIEW.md) with file index
 - Added [`01-training-pipeline.md`](docs/training/01-training-pipeline.md) - Pipeline overview, architecture, parameters

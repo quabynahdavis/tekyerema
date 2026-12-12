@@ -3,31 +3,48 @@
 ## Component Architecture
 
 ```
-┌──────────────────────────────────────────────────────────────┐
-│                    Package: tekyerema                        │
-│                                                              │
-│  ┌─────────────────────────┐      ┌───────────────────────┐  │
-│  │      tekyerema.config   │◀──── │    tekyerema.train    │  │
-│  │   - DataConfig          │      │  - clean_text()       │  │
-│  │   - LangConfig          │      │  - augment_data()     │  │
-│  │   - VectorizerConfig    │      │  - build_pipeline()   │  │
-│  │   - ClassifierConfig    │      │  - export_onnx()      │  │
-│  │   - ONNXConfig          │      │  - quantize()         │  │
-│  │   - QuantizationConfig  │      └───────────┬───────────┘  │
-│  │   - PathConfig          │                  │              │
-│  │   - Config (root)       │                  │ creates      │
-│  └─────────────────────────┘                  ▼              │
-│               ▲                   ┌───────────────────────┐  │
-│               │                   │  ONNX Model Artifacts │  │
-│               │                   │  - *_fp32.onnx        │  │
-│               │                   │  - *_int8.onnx        │  │
-│  ┌────────────┴────────────┐      └───────────▲───────────┘  │
-│  │   tekyerema.benchmark   │                  │ reads        │
-│  │   - load_onnx_session() │──────────────────┘              │
-│  │   - profile_latency()   │                                 │
-│  │   - evaluate_accuracy() │                                 │
-│  └─────────────────────────┘                                 │
-└──────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           Package: tekyerema                            │
+│                                                                         │
+│  ┌─────────────────────────┐                                            │
+│  │    tekyerema.config     │◀────────────────────────┐                  │
+│  │  - DataConfig           │                         │                  │
+│  │  - LangConfig           │                         │                  │
+│  │  - VectorizerConfig     │                         │                  │
+│  │  - ClassifierConfig     │                         │                  │
+│  │  - ONNXConfig           │                         │                  │
+│  │  - QuantizationConfig   │                         │                  │
+│  │  - PathConfig           │                         │                  │
+│  └───────────▲─────────────┘                         │                  │
+│              │                                       │                  │
+│              ├───────────────────┬───────────────────┼──────────────┐   │
+│              │                   │                   │              │   │
+│  ┌───────────┴───────────┐ ┌─────┴─────────────┐ ┌───┴──────────┐   │   │
+│  │    tekyerema.data     │ │  tekyerema.model  │ │tekyerema.    │   │   │
+│  │  - ensure_dataset()   │ │  - create_        │ │export        │   │   │
+│  │  - clean_text()       │ │    pipeline()     │ │- convert_to_ │   │   │
+│  │  - augment_chunks()   │ │  - train_model()  │ │  onnx()      │   │   │
+│  │  - prepare_training_  │ └─────────▲─────────┘ │- quantize_   │   │   │
+│  │    data()             │           │           │  model()     │   │   │
+│  └───────────▲───────────┘           │           │- export_     │   │   │
+│              │                       │           │  pipeline()  │   │   │
+│              │                       │           └───┬──────────┘   │   │
+│              │                       │               │              │   │
+│              └───────────┐           │               │ creates      │   │
+│                          │           │               ▼              │   │
+│                    ┌─────┴───────────┴──┐      ┌─────────────────┐  │   │
+│                    │  tekyerema.train   │      │ ONNX Artifacts  │  │   │
+│                    │  - main()          │      │ - *_fp32.onnx   │  │   │
+│                    └────────────────────┘      │ - *_int8.onnx   │  │   │
+│                                                └────────▲────────┘  │   │
+│                                                         │           │   │
+│  ┌──────────────────────────────────────────┐           │ reads     │   │
+│  │           tekyerema.benchmark            │───────────┘           │   │
+│  │  - load_session()                        │                       │   │
+│  │  - run_inference()                       │                       │   │
+│  │  - format_results()                      │                       │   │
+│  └──────────────────────────────────────────┘                       │   │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Dependencies & External Interfaces
@@ -47,6 +64,9 @@ tekyerema
 | Module | Primary Duty | Outputs |
 |--------|--------------|---------|
 | [`src/tekyerema/config.py`](src/tekyerema/config.py:1) | Centralized, typed configuration parameters | Config dataclass instances |
-| [`src/tekyerema/train.py`](src/tekyerema/train.py:1) | Dataset fetching, training, export, and quantization | ONNX models (`models/*.onnx`) |
+| [`src/tekyerema/data.py`](src/tekyerema/data.py:1) | Dataset retrieval, pre-processing, and augmentation | Train/Test text splits |
+| [`src/tekyerema/model.py`](src/tekyerema/model.py:1) | Scikit-learn Pipeline instantiation and fitting | Fitted Pipeline instance |
+| [`src/tekyerema/export.py`](src/tekyerema/export.py:1) | ONNX graph conversion and INT8 quantization | Serialized ONNX binaries |
+| [`src/tekyerema/train.py`](src/tekyerema/train.py:1) | Training orchestration entrypoint | High-level execution & report |
 | [`src/tekyerema/benchmark.py`](src/tekyerema/benchmark.py:1) | Performance benchmarking and inference checks | Timing metrics, reports |
 | [`src/tekyerema/__init__.py`](src/tekyerema/__init__.py:1) | Package namespace & primary CLI entry point | CLI greetings/help |

@@ -65,38 +65,36 @@ FLORES-200 Dataset
 └──────────────────┘
 ```
 
+## Modular Structure
+
+The pipeline is split into distinct, testable modules under `src/tekyerema/`:
+
+- [`data.py`](src/tekyerema/data.py:1): `download_dataset()`, `clean_text()`, `augment_chunks()`, `load_language_data()`, `prepare_training_data()`.
+- [`model.py`](src/tekyerema/model.py:1): `create_pipeline()`, `train_model()`.
+- [`export.py`](src/tekyerema/export.py:1): `convert_to_onnx()`, `quantize_model()`, `export_pipeline()`.
+- [`train.py`](src/tekyerema/train.py:1): `main()` orchestration script tying all components together.
+
 ## Key Components
 
-### 1. Data Loading (`load_data`)
+### 1. Data Management (`tekyerema.data`)
 
-- Downloads FLORES-200 dataset (~25MB) from Meta AI
-- Extracts `dev` and `devtest` splits for each language
-- Cleans text: removes URLs, normalizes whitespace, lowercases
-- Augments by adding 4-word prefixes/suffixes for short texts
+- **`ensure_dataset()` / `download_dataset()`**: Downloads FLORES-200 archive if missing and decompresses to `flores200_dataset/`.
+- **`clean_text(text)`**: Strips URLs, trims leading/trailing space, collapses multi-spaces, lowercases.
+- **`augment_chunks(texts)`**: Adds 4-word prefix/suffix sub-strings for queries with $\ge 6$ words to improve short-sentence accuracy.
+- **`prepare_training_data()`**: Assembles stratified 85/15 train/test partitions using parameters in `config.data`.
 
-### 2. Text Preprocessing (`clean_text`)
+### 2. Pipeline Formulation (`tekyerema.model`)
 
-```python
-def clean_text(text):
-    text = re.sub(r"http\S+|www\.\S+", "", text)  # Remove URLs
-    text = re.sub(r"\s+", " ", text).strip().lower()  # Normalize
-    return text
-```
+- **`create_pipeline()`**: Instantiates scikit-learn `Pipeline` utilizing configuration attributes from `config.vectorizer` and `config.classifier`.
+- **`train_model(X_train, y_train)`**: Fits the estimator over normalized character tokens.
 
-### 3. Data Augmentation
+### 3. ONNX Serialization & Quantization (`tekyerema.export`)
 
-For each text with ≥6 words, creates:
-- Full text
-- First 4 words (prefix)
-- Last 4 words (suffix)
+- **`convert_to_onnx(pipeline)`**: Emits an opset-15 ONNX model wrapping both character vectorizer and linear classifier via `skl2onnx`.
+- **`quantize_model(fp32_path)`**: Applies dynamic INT8 weight quantization using ONNX Runtime.
+- **`export_pipeline(pipeline)`**: Handles the full conversion sequence and verifies output sizes.
 
-This increases training samples and improves robustness to short queries.
-
-### 4. Train/Test Split
-
-Per-language stratified split (85% train, 15% test) to maintain class balance.
-
-### 5. TF-IDF Vectorizer
+### 4. TF-IDF Vectorizer
 
 ```python
 TfidfVectorizer(
