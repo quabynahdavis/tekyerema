@@ -20,12 +20,13 @@ DEFAULT_SAMPLES = [
     "Me ma wo akye, wo ho te sen?",           # Twi (ASCII spelling)
     "Mema wo akye, wo ho te sɛn?",            # Twi (Formal orthography)
     "Ŋdi, aleke nèle?",                        # Ewe
+    "Ojekoo, te oyɔɔ tɛŋŋ?",                   # Ga
+    "Dasuba, wula ka a be?",                   # Dagbani
     "Ina kwana, yaya aiki?",                   # Hausa
     "Good morning, how is work going today?",  # English
     "Abeg send me the momo number now",        # Pidgin
     "Chale please send the file before 5pm",   # Code-switched Pidgin/English
 ]
-
 
 class CharWbVectorizer:
     """Zero-dependency NumPy replica of scikit-learn's char_wb TfidfVectorizer."""
