@@ -1,10 +1,9 @@
-"""ONNX export and quantization for Tekyerema."""
+"""ONNX export for Tekyerema."""
 
 import json
 import os
 from pathlib import Path
 import numpy as np
-from onnxruntime.quantization import QuantType, quantize_dynamic
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import FloatTensorType
 from sklearn.pipeline import Pipeline
@@ -37,7 +36,7 @@ def convert_to_onnx(
     if onnx_cfg is None:
         onnx_cfg = config.onnx
     if output_path is None:
-        output_path = config.paths.fp32_path
+        output_path = config.paths.int8_path  # Save directly to target model path
 
     vectorizer = pipeline.named_steps["vectorizer"]
     clf = pipeline.named_steps["clf"]
@@ -60,22 +59,6 @@ def convert_to_onnx(
     return output_path
 
 
-def quantize_model(
-    fp32_path: str | Path, int8_path: str | Path | None = None, weight_type=None
-) -> Path:
-    """Apply dynamic INT8 quantization to the classifier ONNX model."""
-    if int8_path is None:
-        int8_path = config.paths.int8_path
-    if weight_type is None:
-        weight_type = QuantType.QInt8
-
-    int8_path = Path(int8_path)
-    int8_path.parent.mkdir(parents=True, exist_ok=True)
-
-    quantize_dynamic(fp32_path, int8_path, weight_type=weight_type)
-    return int8_path
-
-
 def export_pipeline(
     pipeline: Pipeline,
     fp32_path: str | Path | None = None,
@@ -83,18 +66,18 @@ def export_pipeline(
     onnx_cfg=None,
     weight_type=None,
 ) -> tuple[Path, Path]:
-    """Export vectorizer vocabulary, FP32 classifier ONNX, and INT8 quantized ONNX."""
+    """Export vectorizer vocabulary and ONNX classifier."""
     vocab_path = Path(config.paths.models_dir) / "vocab.json"
     save_vectorizer_artifacts(pipeline, vocab_path)
 
-    fp32 = convert_to_onnx(pipeline, onnx_cfg, fp32_path)
-    int8 = quantize_model(fp32, int8_path, weight_type)
+    target_path = int8_path or config.paths.int8_path
+    model_file = convert_to_onnx(pipeline, onnx_cfg, target_path)
 
-    onnx_mb = os.path.getsize(int8) / (1024 * 1024)
+    onnx_mb = os.path.getsize(model_file) / (1024 * 1024)
     vocab_mb = os.path.getsize(vocab_path) / (1024 * 1024)
-    print(f"\nSUCCESS! Saved {int8} ({onnx_mb:.2f} MB) + {vocab_path} ({vocab_mb:.2f} MB)")
+    print(f"\nSUCCESS! Saved {model_file} ({onnx_mb:.2f} MB) + {vocab_path} ({vocab_mb:.2f} MB)")
 
-    return fp32, int8
+    return model_file, model_file
 
 
-__all__ = ["save_vectorizer_artifacts", "convert_to_onnx", "quantize_model", "export_pipeline"]
+__all__ = ["save_vectorizer_artifacts", "convert_to_onnx", "export_pipeline"]
