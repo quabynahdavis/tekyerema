@@ -39,5 +39,12 @@ uv run tekyerema
 # Run training pipeline
 uv run train
 
-# Run benchmark script
+# Run benchmark script (default samples)
 uv run benchmark
+
+# Run benchmark with custom text
+uv run benchmark "How are you"
+
+# Run benchmark with multiple texts
+uv run benchmark "Me ma wo akye" "Good morning"
+```

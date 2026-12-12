@@ -1,6 +1,7 @@
 # Training Documentation Changelog
 
 ## [2026-12-12]
+- Added [`04-benchmark.md`](docs/training/04-benchmark.md) - Benchmark CLI usage, examples, and programmatic API
 - Updated 01-training-pipeline.md to detail modular breakdown across data, model, and export modules.
 - Created training documentation structure
 - Added [`OVERVIEW.md`](docs/training/OVERVIEW.md) with file index
