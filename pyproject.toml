@@ -21,9 +21,9 @@ tekyerema = "tekyerema:main"
 train = "tekyerema.train:main"
 
 [tool.run-script]
-benchmark = "python -m tekyerema.benchmark:main"
-tekyerema = "python -m tekyerema:main"
-train = "python -m tekyerema.train:main"
+benchmark = "uv run benchmark"
+tekyerema = "uv run tekyerema"
+train = "uv run train"
 
 [build-system]
 build-backend = "uv_build"
