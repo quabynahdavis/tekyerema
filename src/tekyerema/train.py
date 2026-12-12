@@ -2,14 +2,15 @@ import os
 import re
 import tarfile
 import urllib.request
+
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import SGDClassifier
-from sklearn.pipeline import Pipeline
-from sklearn.metrics import classification_report
+from onnxruntime.quantization import QuantType, quantize_dynamic
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import StringTensorType
-from onnxruntime.quantization import quantize_dynamic, QuantType
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import SGDClassifier
+from sklearn.metrics import classification_report
+from sklearn.pipeline import Pipeline
 
 URL = "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz"
 ARCHIVE = "flores200_dataset.tar.gz"
