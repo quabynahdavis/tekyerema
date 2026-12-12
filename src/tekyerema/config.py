@@ -64,8 +64,8 @@ class LocalCorporaConfig:
 class VectorizerConfig:
     """TF-IDF vectorizer configuration."""
     analyzer: str = "char_wb"
-    ngram_range: tuple[int, int] = (2, 4)
-    max_features: int = 35000
+    ngram_range: tuple[int, int] = (2, 5)
+    max_features: int = 65000
     sublinear_tf: bool = True
     dtype: str = "float32"
 
