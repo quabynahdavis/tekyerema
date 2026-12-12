@@ -1,8 +1,10 @@
 """Benchmark and evaluation script for Tekyerema language identification."""
 
+import argparse
 import json
 import math
 import re
+import sys
 import time
 from collections import Counter
 from pathlib import Path
@@ -101,8 +103,12 @@ def run_inference(
     for text in texts:
         t0 = time.perf_counter()
         features = vectorizer.transform(text)
-        labels, probs = session.run(output_names, {input_name: features})
+        outputs = session.run(output_names, {input_name: features})
         ms = (time.perf_counter() - t0) * 1000
+
+        # outputs is a list: [labels, probabilities]
+        labels = np.array(outputs[0])
+        probs = np.array(outputs[1])
 
         pred_label = str(labels[0])
         confidence = float(np.max(probs[0]))
@@ -121,6 +127,32 @@ def format_results(results: list[tuple[str, float, float]], texts: list[str]) ->
         print(f"{text:<42} | {label:<8} | {conf:>5.1%} | {latency:>6.2f} ms | {status}")
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Benchmark Tekyerema language identification model",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument(
+        "texts",
+        nargs="*",
+        help="Text samples to classify (if empty, runs default samples)",
+    )
+    parser.add_argument(
+        "-m", "--model",
+        type=Path,
+        default=None,
+        help="Path to quantized ONNX model",
+    )
+    parser.add_argument(
+        "-w", "--warmup",
+        type=int,
+        default=2,
+        help="Number of warmup runs",
+    )
+    return parser.parse_args()
+
+
 def main(
     model_path: Optional[Path] = None,
     samples: Optional[list[str]] = None,
@@ -135,4 +167,9 @@ def main(
 
 
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    main(
+        model_path=args.model,
+        samples=args.texts if args.texts else None,
+        warmup=args.warmup,
+    )
