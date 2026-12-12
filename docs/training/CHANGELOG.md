@@ -1,0 +1,8 @@
+# Training Documentation Changelog
+
+## [2026-12-12]
+- Created training documentation structure
+- Added [`OVERVIEW.md`](docs/training/OVERVIEW.md) with file index
+- Added [`01-training-pipeline.md`](docs/training/01-training-pipeline.md) - Pipeline overview, architecture, parameters
+- Added [`02-dataset.md`](docs/training/02-dataset.md) - FLORES-200 details, splits, pre-processing
+- Added [`03-model-export.md`](docs/training/03-model-export.md) - ONNX export, INT8 dynamic quantization, inference code
