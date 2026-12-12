@@ -12,6 +12,10 @@ class DataConfig:
     dataset_dir: str = "flores200_dataset"
     splits: tuple[str, ...] = ("dev", "devtest")
     train_split_ratio: float = 0.85
+    # NLLB-Seed dataset for Ga & Dagbani
+    nllb_seed_url: str = "https://dl.fbaipublicfiles.com/nllb/NLLB-Seed.zip"
+    nllb_seed_archive: str = "NLLB-Seed.zip"
+    nllb_seed_dir: str = "nllb_seed"
 
 
 @dataclass(frozen=True)
@@ -24,8 +28,8 @@ class LangConfig:
             object.__setattr__(self, "langs", {
                 "twi_Latn": "Twi",
                 "ewe_Latn": "Ewe",
-                #"gaa_Latn": "Ga",
-                #"dag_Latn": "Dagbani",
+                "gaa_Latn": "Ga",
+                "dag_Latn": "Dagbani",
                 "hau_Latn": "Hausa",
                 "eng_Latn": "English",
             })
@@ -37,6 +41,13 @@ class LangConfig:
     @property
     def names(self) -> list[str]:
         return list(self.langs.values())
+
+
+@dataclass(frozen=True)
+class PidginConfig:
+    """Pidgin language configuration."""
+    data_file: str = "data/pidgin.txt"
+    target_chunks: int = 1200
 
 
 @dataclass(frozen=True)
@@ -92,6 +103,7 @@ class Config:
     """Main configuration aggregating all sub-configs."""
     data: DataConfig = DataConfig()
     langs: LangConfig = LangConfig()
+    pidgin: PidginConfig = PidginConfig()
     vectorizer: VectorizerConfig = VectorizerConfig()
     classifier: ClassifierConfig = ClassifierConfig()
     onnx: ONNXConfig = ONNXConfig()
