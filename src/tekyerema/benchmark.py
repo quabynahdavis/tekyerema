@@ -13,7 +13,7 @@ from typing import Optional
 import numpy as np
 import onnxruntime as ort
 
-from .config import config
+from .config import ConfidenceConfig, config
 
 
 DEFAULT_SAMPLES = [
@@ -120,13 +120,21 @@ def run_inference(
     return results
 
 
-def format_results(results: list[tuple[str, float, float]], texts: list[str]) -> None:
+def format_results(
+    results: list[tuple[str, float, float]],
+    texts: list[str],
+    confidence_cfg: ConfidenceConfig | None = None,
+) -> None:
     """Print formatted benchmark results."""
+    if confidence_cfg is None:
+        confidence_cfg = config.confidence
+    threshold = confidence_cfg.threshold
+
     print(f"{'Input Phrase':<42} | {'Pred':<8} | {'Conf':<6} | {'Latency':<9} | Status")
     print("-" * 92)
 
     for text, (label, conf, latency) in zip(texts, results):
-        status = "CONFIDENT" if conf >= 0.65 else "UNCERTAIN / CODE-SWITCH"
+        status = "CONFIDENT" if conf >= threshold else "UNCERTAIN / CODE-SWITCH"
         print(f"{text:<42} | {label:<8} | {conf:>5.1%} | {latency:>6.2f} ms | {status}")
 
 
