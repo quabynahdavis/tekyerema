@@ -106,7 +106,8 @@ tekyerema/
 
 ## Documentation
 
-* **Architecture:** [`docs/architecture/`](https://www.google.com/search?q=docs/architecture/)
-* **Configuration:** [`docs/config/`](https://www.google.com/search?q=docs/config/)
-* **Training & Benchmark:** [`docs/training/`](https://www.google.com/search?q=docs/training/)
-* **Environment:** [`docs/env/`](https://www.google.com/search?q=docs/env/)
+* **Documentation Index:** [`docs/en/OVERVIEW.md`](docs/en/OVERVIEW.md)
+* **Architecture:** [`docs/en/architecture/`](docs/en/architecture/)
+* **Configuration:** [`docs/en/config/`](docs/en/config/)
+* **Training & Benchmark:** [`docs/en/training/`](docs/en/training/)
+* **Environment:** [`docs/en/env/`](docs/en/env/)
