@@ -93,6 +93,12 @@ class QuantizationConfig:
 
 
 @dataclass(frozen=True)
+class ConfidenceConfig:
+    """Confidence threshold configuration for routing decisions."""
+    threshold: float = 0.65
+
+
+@dataclass(frozen=True)
 class PathConfig:
     """Output paths configuration."""
     models_dir: str = "models"
@@ -119,6 +125,7 @@ class Config:
     onnx: ONNXConfig = ONNXConfig()
     quantization: QuantizationConfig = QuantizationConfig()
     paths: PathConfig = PathConfig()
+    confidence: ConfidenceConfig = ConfidenceConfig()
 
 
 # Default config instance
