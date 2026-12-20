@@ -9,7 +9,7 @@ dependencies = [
   "skl2onnx>=1.15.0",
   "onnx>=1.23.2",
 ]
-description = "Add your description here"
+description = "Ghanaian language identification router: character n-gram TF-IDF + ONNX classifier"
 name = "tekyerema"
 readme = "README.md"
 requires-python = ">=3.12"
