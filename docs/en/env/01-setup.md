@@ -9,7 +9,7 @@
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/davisville/tekyerema.git
+git clone https://github.com/quabynahdavis/tekyerema.git
 cd tekyerema
 ```
 
