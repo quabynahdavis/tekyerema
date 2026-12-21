@@ -2,6 +2,21 @@
 
 All notable changes to the Tekyerema project and its documentation are recorded here.
 
+## [2026-12-21] — Documentation link fixes and v0.2.0 roadmap
+
+### Added
+
+* Added [`05-roadmap.md`](training/05-roadmap.md) outlining the v0.2.0 roadmap: Dagbani/Ga conversational domain shift, real code-switch detection beyond the confidence proxy, in-the-wild evaluation on noisy messaging/social-media text, and proposed acceptance criteria.
+* Linked the new roadmap from the training domain table and file index in [`OVERVIEW.md`](OVERVIEW.md).
+
+### Fixed
+
+* Replaced the six removed-link placeholders in [`01-system-design.md`](architecture/01-system-design.md) (Key Modules) with working relative links to `src/tekyerema/{config,data,model,export,train,benchmark}.py`, preserving the module descriptions.
+* Corrected the repository clone URL owner in [`01-setup.md`](env/01-setup.md) to `quabynahdavis`, matching the remote and [`README.md`](../../README.md).
+* Replaced the Google-search `LICENSE` placeholder link in [`README.md`](../../README.md) with a relative `LICENSE` link, and updated the project tree's documentation entry from `docs/` to the actual `docs/en/{architecture,config,env,training}/` layout.
+* Corrected the malformed `DataConfig.url` example in [`02-dataclass-reference.md`](config/02-dataclass-reference.md) (markdown link syntax inside a Python code block) to a plain valid URL string.
+* Clarified in [`04-benchmark.md`](training/04-benchmark.md) that the `UNCERTAIN / CODE-SWITCH` label is a low-confidence proxy signal rather than true code-switch detection, and documented the configurable `ConfidenceConfig.threshold` setting in `src/tekyerema/config.py`.
+
 ## [2026-12-20] — Documentation migration to `/docs/en/` i18n layout
 
 ### Changed
