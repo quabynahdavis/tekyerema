@@ -14,7 +14,7 @@ This directory is the English (`en`) language root for all project documentation
 | --- | --- | --- | --- |
 | Architecture | [`architecture/`](architecture/) | 3 | System design, inference flow, module dependencies |
 | Configuration | [`config/`](config/) | 3 | Typed dataclass configuration reference |
-| Training | [`training/`](training/) | 4 | Hybrid dataset pipeline, ONNX export, benchmark CLI |
+| Training | [`training/`](training/) | 5 | Hybrid dataset pipeline, ONNX export, benchmark CLI, v0.2.0 roadmap |
 | Environment | [`env/`](env/) | 3 | Setup, dependencies, `uv` workflow |
 
 ## Complete File Index
@@ -49,6 +49,7 @@ Documentation for the Tekyerema training pipeline and benchmark utilities.
 | [`02-dataset.md`](training/02-dataset.md) | FLORES-200 and local corpora details, licensing, and preprocessing |
 | [`03-model-export.md`](training/03-model-export.md) | ONNX export, INT8 dynamic quantization, and runtime artifacts |
 | [`04-benchmark.md`](training/04-benchmark.md) | Benchmark CLI usage and evaluation methodology |
+| [`05-roadmap.md`](training/05-roadmap.md) | v0.2.0 roadmap: Dagbani/Ga domain shift, real code-switch detection, in-the-wild evaluation, acceptance criteria |
 
 ### Environment
 
