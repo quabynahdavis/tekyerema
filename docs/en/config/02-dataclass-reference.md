@@ -5,7 +5,7 @@
 ```python
 @dataclass(frozen=True)
 class DataConfig:
-    url: str = "[https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz](https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz)"
+    url: str = "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz"
     archive_name: str = "flores200_dataset.tar.gz"
     dataset_dir: str = "flores200_dataset"
     splits: tuple[str, ...] = ("dev", "devtest")
