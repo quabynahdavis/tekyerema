@@ -82,7 +82,11 @@ Evaluated on an Intel Core i3 CPU (single-threaded `CPUExecutionProvider`):
 ```text
 tekyerema/
 ├── data/                       # Local balanced corpora (ga.txt, dagbani.txt, pidgin.txt)
-├── docs/                       # Architecture, config, training, and environment docs
+├── docs/en/                    # English documentation root (OVERVIEW.md, CHANGELOG.md)
+│   ├── architecture/           # System design, data flow, component diagram
+│   ├── config/                 # Configuration module and dataclass reference
+│   ├── env/                    # Setup, uv workflow, and dependencies
+│   └── training/               # Training pipeline, dataset, export, benchmark, roadmap
 ├── models/                     # Exported ONNX classifier & vocab.json
 ├── src/tekyerema/              # Source package
 │   ├── __init__.py             # Package entry point
@@ -101,7 +105,7 @@ tekyerema/
 
 ## Licensing & Attribution
 
-* **Source Code:** Licensed under the **MIT License** (see [`LICENSE`](https://www.google.com/search?q=LICENSE)).
+* **Source Code:** Licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
 * **Datasets & Pre-Trained Weights:** Built using Meta AI's **FLORES-200** (`CC BY-SA 4.0`) and **Ghana NLP / Ghana NLP Community** corpora (`CC BY-NC 4.0`), plus community-contributed Ghanaian Pidgin and conversational seed phrases. Pre-trained weights and bundled corpora are for **non-commercial research and public-interest use** under `CC BY-NC-SA 4.0`. See [`NOTICE.md`](NOTICE.md) for full citations.
 
 ## Documentation
