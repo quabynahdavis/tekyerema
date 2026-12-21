@@ -36,12 +36,12 @@ Tɛkyerɛma is a low-latency, lightweight language identification engine built f
 
 ## Key Modules
 
-1. **[suspicious link removed]:** Frozen dataclasses defining dataset sources, 7-language mappings, n-gram bounds `(2, 5)`, `max_features=65000`, and artifact paths.
-2. **[suspicious link removed]:** Downloads FLORES-200, loads balanced local corpora (`data/ga.txt`, `data/dagbani.txt`, `data/pidgin.txt`), normalizes open vowels, and generates 4-word prefix/suffix chunks.
-3. **[suspicious link removed]:** Constructs and fits the scikit-learn `TfidfVectorizer` + `SGDClassifier` pipeline.
-4. **[suspicious link removed]:** Exports the vectorizer vocabulary/IDF weights to `models/vocab.json` and converts the linear classifier to `models/ghana_lang_router_int8.onnx`.
-5. **[suspicious link removed]:** End-to-end training, evaluation, and artifact export entrypoint.
-6. **[suspicious link removed]:** Zero-scikit-learn-dependency runtime using `CharWbVectorizer` (pure NumPy) + `onnxruntime` for sub-millisecond CPU inference.
+1. **[`config.py`](../../../src/tekyerema/config.py):** Frozen dataclasses defining dataset sources, 7-language mappings, n-gram bounds `(2, 5)`, `max_features=65000`, and artifact paths.
+2. **[`data.py`](../../../src/tekyerema/data.py):** Downloads FLORES-200, loads balanced local corpora (`data/ga.txt`, `data/dagbani.txt`, `data/pidgin.txt`), normalizes open vowels, and generates 4-word prefix/suffix chunks.
+3. **[`model.py`](../../../src/tekyerema/model.py):** Constructs and fits the scikit-learn `TfidfVectorizer` + `SGDClassifier` pipeline.
+4. **[`export.py`](../../../src/tekyerema/export.py):** Exports the vectorizer vocabulary/IDF weights to `models/vocab.json` and converts the linear classifier to `models/ghana_lang_router_int8.onnx`.
+5. **[`train.py`](../../../src/tekyerema/train.py):** End-to-end training, evaluation, and artifact export entrypoint.
+6. **[`benchmark.py`](../../../src/tekyerema/benchmark.py):** Zero-scikit-learn-dependency runtime using `CharWbVectorizer` (pure NumPy) + `onnxruntime` for sub-millisecond CPU inference.
 
 ## Design Decisions
 
